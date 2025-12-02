@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Cuentas Bancarias{% endblock %}
+
+{% block content %}
+<h2>Cuentas Bancarias</h2>
+<a class="btn btn-success mb-3" href="{% url 'bankaccount_create' %}">Nueva Cuenta</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Banco</th>
+            <th>Número</th>
+            <th>Saldo</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for account in accounts %}
+        <tr>
+            <td>{{ account.bank_name }}</td>
+            <td>{{ account.account_number }}</td>
+            <td>{{ account.balance }}</td>
+            <td>{{ account.description }}</td>
+            <td>
+                <a class="btn btn-sm btn-primary" href="{% url 'bankaccount_edit' account.id %}">Editar</a>
+                <a class="btn btn-sm btn-danger" href="{% url 'bankaccount_delete' account.id %}">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No hay cuentas registradas.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
